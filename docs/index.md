@@ -38,7 +38,7 @@ This approach is already being used in the `zloeber/complexity-eater` project as
     </defs>
 
     <rect x="590" y="40" width="200" height="80" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-    <text x="690" y="87" text-anchor="middle" font-size="22" font-family="sans-serif" fill="#111827">.mex scaffold</text>
+    <text x="690" y="87" text-anchor="middle" font-size="22" font-family="sans-serif" fill="#111827">.pattern scaffold</text>
 
     <rect x="170" y="170" width="220" height="80" rx="10" fill="#f3e8ff" stroke="#8b5cf6" stroke-width="2"/>
     <text x="280" y="217" text-anchor="middle" font-size="22" font-family="sans-serif" fill="#111827">Patterns</text>
@@ -64,7 +64,7 @@ This approach is already being used in the `zloeber/complexity-eater` project as
 
 ## Included skills
 
-- `patternmaker` — creates a project-local `.mex/` routing layer and starter pattern library.
+- `patternmaker` — creates a project-local `.pattern/` routing layer and starter pattern library.
 - `patternmaker-bootstrap` — discovers missing patterns in an existing repo and adds only the ones worth keeping.
 
 ## Quick install
@@ -73,7 +73,7 @@ This approach is already being used in the `zloeber/complexity-eater` project as
 npx skills add zloeber/patternmaker --skill patternmaker
 ```
 
-To install the bootstrap flow for an existing repo that already has a `.mex/` scaffold:
+To install the bootstrap flow for an existing repo that already has a `.pattern/` scaffold:
 
 ```bash
 npx skills add zloeber/patternmaker --skill patternmaker-bootstrap
@@ -89,8 +89,8 @@ curl -fsSL https://raw.githubusercontent.com/zloeber/patternmaker/main/.agents/s
 
 ```text
 1. Install the skill into the repo you are working in.
-2. Read .mex/ROUTER.md before starting the session.
-3. Open the matching pattern in .mex/patterns/INDEX.md.
+2. Read .pattern/ROUTER.md before starting the session.
+3. Open the matching pattern in .pattern/patterns/INDEX.md.
 4. Fix the real issue and then run the GROW step.
 5. Commit the improvement back into the scaffold so future sessions inherit it.
 ```

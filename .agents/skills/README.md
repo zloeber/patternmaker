@@ -4,7 +4,7 @@ This repository packages the project-aware development patterns originally explo
 
 ## Included skills
 
-- `patternmaker` — creates a lightweight `.mex/` scaffold containing a router, context files, and starter patterns for the target repo.
+- `patternmaker` — creates a lightweight `.pattern/` scaffold containing a router, context files, and starter patterns for the target repo.
 - `patternmaker-bootstrap` — mines an existing repository, identifies missing patterns, and only adds the ones that are genuinely high-value.
 
 ## Install

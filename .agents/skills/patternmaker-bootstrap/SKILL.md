@@ -5,9 +5,9 @@ description: Discover missing patterns in an existing repository and add only th
 
 # patternmaker-bootstrap
 
-You are extending the project’s `.mex/` pattern library by discovery.
+You are extending the project’s `.pattern/` pattern library by discovery.
 
-Do not install or use the `mex` binary. Work only with the markdown scaffold already present under `.mex/`.
+Do not install or use the `mex` binary. Work only with the markdown scaffold already present under `.pattern/`.
 
 ## Goal
 
@@ -17,8 +17,8 @@ Find project-specific patterns that are currently missing, then add only the one
 
 ### Phase 1 — Inventory what already exists
 
-1. Read `.mex/ROUTER.md` and current project state.
-2. Read `.mex/patterns/INDEX.md` and `patterns/README.md`.
+1. Read `.pattern/ROUTER.md` and current project state.
+2. Read `.pattern/patterns/INDEX.md` and `patterns/README.md`.
 3. Skim existing patterns so you do not duplicate them.
 
 ### Phase 2 — Mine sources
@@ -30,7 +30,7 @@ Search for repeated tasks, failure modes, and verify steps in:
 - recent meaningful commits
 - tests and validation scripts
 - TODOs/comments describing project gotchas
-- existing `.mex/context/*.md` files
+- existing `.pattern/context/*.md` files
 
 ### Phase 3 — Decide what is worth a pattern
 
@@ -48,7 +48,7 @@ Skip anything generic or low-value.
 
 For each approved pattern:
 
-- use the exact format from `.mex/patterns/README.md`,
+- use the exact format from `.pattern/patterns/README.md`,
 - keep the guidance tight and actionable,
 - end with the standard `Update Scaffold` checklist,
 - name the file with a descriptive kebab-case name.

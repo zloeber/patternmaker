@@ -4,12 +4,12 @@
 
 ## Why this repo exists
 
-Large repos often fail not because the code is wrong, but because each new session starts from scratch. This skill repo fixes that by installing a tiny `.mex/` system:
+Large repos often fail not because the code is wrong, but because each new session starts from scratch. This skill repo fixes that by installing a tiny `.pattern/` system:
 
-- a quick bootstrap router (`.mex/ROUTER.md`),
-- a short always-loaded anchor (`.mex/AGENTS.md`),
-- exported context files (`.mex/context/*.md`),
-- a starter pattern library (`.mex/patterns/`),
+- a quick bootstrap router (`.pattern/ROUTER.md`),
+- a short always-loaded anchor (`.pattern/AGENTS.md`),
+- exported context files (`.pattern/context/*.md`),
+- a starter pattern library (`.pattern/patterns/`),
 - a maintainable workflow that updates itself after meaningful work.
 
 This is the same style of project-aware workflow being used in `zloeber/complexity-eater`, where the repository grows from real work and keeps future sessions aligned with the actual codebase.
@@ -18,7 +18,7 @@ This is the same style of project-aware workflow being used in `zloeber/complexi
 
 ### `patternmaker`
 
-Creates or upgrades a repository-local `.mex/` scaffold with:
+Creates or upgrades a repository-local `.pattern/` scaffold with:
 
 - routing and session bootstrap,
 - project context files,
@@ -27,7 +27,7 @@ Creates or upgrades a repository-local `.mex/` scaffold with:
 
 ### `patternmaker-bootstrap`
 
-Designed for repos that already have a `.mex/` scaffold. It mines the codebase, identifies missing patterns, and adds only the patterns that are genuinely valuable.
+Designed for repos that already have a `.pattern/` scaffold. It mines the codebase, identifies missing patterns, and adds only the patterns that are genuinely valuable.
 
 ## Install into a target repository
 
@@ -37,7 +37,7 @@ Use the Vercel Skills CLI:
 # install the main scaffold skill
 npx skills add zloeber/patternmaker --skill patternmaker
 
-# install the bootstrap skill for a repo that already has .mex/
+# install the bootstrap skill for a repo that already has .pattern/
 npx skills add zloeber/patternmaker --skill patternmaker-bootstrap
 ```
 
