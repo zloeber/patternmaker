@@ -1,6 +1,6 @@
 ---
 name: patternmaker
-description: Create a lightweight .mex router, context files, and reusable project patterns for any repository.
+description: Create a lightweight .pattern router, context files, and reusable project patterns for any repository.
 ---
 
 # patternmaker
@@ -15,7 +15,7 @@ Agents start every session from a tiny always-loaded surface, route through a si
 Create this structure (merge carefully if anything similar already exists):
 
 ```text
-.mex/
+.pattern/
 ├── AGENTS.md
 ├── ROUTER.md
 ├── context/
@@ -32,7 +32,7 @@ Create this structure (merge carefully if anything similar already exists):
 
 Also ensure the root always-loaded file used by this repo’s AI tools (AGENTS.md, CLAUDE.md, .cursorrules, etc.) contains the instruction:
 
-> Start every session by reading .mex/ROUTER.md before any other work.
+> Start every session by reading .pattern/ROUTER.md before any other work.
 
 ## Workflow
 
@@ -52,11 +52,11 @@ Write five concise files with frontmatter and project-specific content:
 
 ### Pass 3 — Write the anchors
 
-Create `.mex/AGENTS.md` and `.mex/ROUTER.md` with a short project summary, non-negotiables, real commands, and the GROW contract.
+Create `.pattern/AGENTS.md` and `.pattern/ROUTER.md` with a short project summary, non-negotiables, real commands, and the GROW contract.
 
 ### Pass 4 — Pattern system
 
-Write `.mex/patterns/README.md` and `.mex/patterns/INDEX.md` with a small set of project-specific starter patterns. Each pattern should include frontmatter and sections for Context, Steps, Gotchas, Verify, Debug, and Update Scaffold.
+Write `.pattern/patterns/README.md` and `.pattern/patterns/INDEX.md` with a small set of project-specific starter patterns. Each pattern should include frontmatter and sections for Context, Steps, Gotchas, Verify, Debug, and Update Scaffold.
 
 ### Pass 5 — Finish and maintain
 
