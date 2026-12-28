@@ -21,6 +21,25 @@ if (skillDirs.length === 0) {
   issues.push('No skills found under .agents/skills');
 }
 
+function parseFrontmatter(source, dir) {
+  if (!source.startsWith('---\n')) {
+    issues.push(`${dir}/SKILL.md is missing YAML frontmatter`);
+    return null;
+  }
+  const end = source.indexOf('\n---', 3);
+  if (end === -1) {
+    issues.push(`${dir}/SKILL.md frontmatter is not terminated by a closing '---' line`);
+    return null;
+  }
+  const block = source.slice(4, end);
+  const fields = {};
+  for (const line of block.split('\n')) {
+    const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (match) fields[match[1]] = match[2].trim();
+  }
+  return fields;
+}
+
 for (const dir of skillDirs) {
   const skillFile = path.join(skillsRoot, dir, 'SKILL.md');
   if (!existsSync(skillFile)) {
@@ -29,13 +48,23 @@ for (const dir of skillDirs) {
   }
 
   const source = read(skillFile);
-  if (!source.startsWith('---\n')) {
-    issues.push(`${dir}/SKILL.md is missing YAML frontmatter`);
-  }
+  const frontmatter = parseFrontmatter(source, dir);
 
-  for (const token of ['name:', 'description:']) {
-    if (!source.includes(token)) {
-      issues.push(`${dir}/SKILL.md is missing ${token.trim()}`);
+  if (frontmatter) {
+    const name = frontmatter['name'];
+    const description = frontmatter['description'];
+    if (!name) {
+      issues.push(`${dir}/SKILL.md frontmatter is missing 'name'`);
+    } else if (name !== dir) {
+      issues.push(
+        `${dir}/SKILL.md frontmatter name '${name}' does not match directory name '${dir}' ` +
+          `(npx skills add --skill ${name} would not resolve this skill)`,
+      );
+    }
+    if (!description) {
+      issues.push(`${dir}/SKILL.md frontmatter is missing 'description'`);
+    } else if (description.length > 500) {
+      issues.push(`${dir}/SKILL.md frontmatter description is longer than 500 characters`);
     }
   }
 
